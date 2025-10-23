@@ -1,0 +1,171 @@
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f6f7f9;
+}
+
+.wrapper {
+    display: grid;
+    place-items: center;
+    padding: 2rem 1rem;
+}
+
+.page {
+    width: 95%;
+    max-width: 1100px;
+    background: linear-gradient(180deg, #ffffff, #fbfdff);
+    border-radius: 10px;
+    padding: 1rem 2rem;
+    box-shadow: 0 4px 16px rgba(13, 15, 20, 0.03);
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-areas:
+        "navbar navbar"
+        "header header"
+        "main sidebar"
+        "footer footer";
+    gap: 1.5rem;
+}
+
+/* --- NAVBAR --- */
+.navbar {
+    grid-area: navbar;
+    background-color: #0b6efd;
+    color: white;
+    padding: 0.75rem 2rem;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo h4 {
+    margin: 0;
+}
+
+.menu ul {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+}
+
+.menu a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* --- HEADER --- */
+.header {
+    grid-area: header;
+    text-align: center;
+    padding: 1rem 0;
+}
+
+.header h1 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    color: #222;
+}
+
+.header p {
+    color: #555;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+/* --- MAIN CONTENT --- */
+.main {
+    grid-area: main;
+}
+
+.content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.card {
+    flex: 1 1 calc(33.333% - 1rem);
+    background: white;
+    border-radius: 6px;
+    text-align: center;
+    padding: 1rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.image-placeholder {
+    background-color: #d0d7de;
+    width: 100%;
+    height: 80px;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+}
+
+.card h3 {
+    margin: 0.5rem 0;
+    color: #222;
+}
+
+.card p {
+    color: #555;
+    font-size: 0.95rem;
+}
+
+/* --- SIDEBAR --- */
+.sidebar {
+    grid-area: sidebar;
+    background: white;
+    padding: 1rem;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.sidebar h3 {
+    margin-top: 0;
+    color: #222;
+}
+
+.sidebar p {
+    color: #555;
+    line-height: 1.6;
+}
+
+/* --- FOOTER --- */
+.footer {
+    grid-area: footer;
+    text-align: center;
+    padding: 1rem;
+    border-top: 1px solid #eee;
+    color: #777;
+    font-size: 0.9rem;
+}
+
+/* --- RESPONSIVE DESIGN --- */
+@media (max-width: 768px) {
+    .page {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "navbar"
+            "header"
+            "main"
+            "sidebar"
+            "footer";
+    }
+
+    .content {
+        flex-direction: column;
+    }
+
+    .card {
+        flex: 1 1 100%;
+    }
+}
